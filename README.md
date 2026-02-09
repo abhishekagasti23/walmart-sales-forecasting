@@ -1,141 +1,165 @@
-Walmart Sales Forecasting
+# 🛒 Walmart Sales Forecasting & Advanced ML Analysis
 
-This project looks at forecasting weekly sales for Walmart stores using a mix of traditional time-series methods and machine learning. The focus wasn’t just on getting lower error numbers, but on building something that reflects how forecasting is actually done in real business settings.
+**Retail sales forecasting case study using time-series and machine learning, with realistic validation and business-ready insights.**
 
-The work starts with a simple, interpretable baseline and gradually moves toward more flexible models, while being careful about validation and avoiding data leakage.
+---
 
-What problem this solves
+## 🔎 Overview
 
-Retail teams rely on sales forecasts for inventory planning, staffing, promotions, and supply-chain decisions. When forecasts are unreliable, it usually shows up as stock-outs, excess inventory, or missed revenue.
+This project focuses on forecasting **weekly sales for Walmart stores** using a mix of
+classical time-series models and modern machine learning techniques.
 
-The aim here was to:
+The emphasis is not just on lowering error metrics, but on building a forecasting
+workflow that reflects how models are **evaluated and trusted in real business settings**.
 
-Predict weekly sales at the store level
+The work starts with a statistical baseline and progresses to a production-style ML
+pipeline, with careful attention to **data leakage, validation strategy, and interpretability**.
 
-Account for seasonality and longer-term trends
+---
 
-Use external signals like holidays and economic factors
+## 🎯 Business Problem
 
-Evaluate models in a way that reflects real future performance
+Retail sales forecasts directly impact:
 
-Data used
+- Inventory and replenishment planning  
+- Staffing and store operations  
+- Promotions and holiday readiness  
+- Supply-chain coordination  
 
-The dataset contains historical Walmart store-level sales data, including:
+Unreliable forecasts often lead to **stock-outs, excess inventory, or missed revenue**.
 
-Weekly sales
+### Objectives
+- Forecast weekly sales at the **store level**
+- Capture **seasonality and long-term trends**
+- Incorporate **external economic and calendar signals**
+- Evaluate models in a way that reflects **future performance**
 
-Holiday indicators
+---
 
-Temperature
+## 📊 Dataset
 
-Fuel price
+Historical Walmart store-level sales data including:
 
-CPI
+- Weekly sales per store  
+- Holiday indicators  
+- Temperature  
+- Fuel price  
+- Consumer Price Index (CPI)  
+- Unemployment rate  
 
-Unemployment
+The dataset spans multiple years and is fully **time-ordered**, making it suitable for
+both time-series modeling and supervised machine learning.
 
-The data is time-ordered and spans multiple years, which makes it suitable for both classical time-series models and supervised machine learning.
+---
 
-How the project is structured
-Phase 1: Time-series baseline
+## 🧠 Approach
 
-The first step was to build a SARIMA model. This helped confirm that the data shows clear seasonal patterns and provided a simple, interpretable benchmark.
+The project is structured in two phases.
 
-Key points in this phase:
+---
 
-Time-based train–test split
+### Phase 1 — Statistical Baseline (SARIMA)
 
-Focus on understanding trend and seasonality
+A SARIMA model is used to establish a strong, interpretable baseline and to understand
+the underlying trend and seasonal structure in the data.
 
-Used as a reference point rather than a final solution
+**Key focus areas:**
+- Time-based train–test split  
+- Seasonal pattern identification  
+- Interpretable baseline performance  
 
-Phase 2: Machine learning models
+This phase serves as a reference point rather than a final solution.
 
-After establishing the baseline, the project moves to a machine learning approach.
+---
 
-This phase includes:
+### Phase 2 — Machine Learning & Advanced Analytics
 
-Lagged sales features and rolling averages
+The second phase extends the baseline with a full ML pipeline:
 
-Calendar features like week and month
+- Lagged sales features and rolling averages  
+- Calendar features (week, month)  
+- External economic indicators  
+- Store-level segmentation  
+- Anomaly detection  
 
-Economic variables such as fuel price and unemployment
+**Models evaluated:**
+- Random Forest Regressor  
+- XGBoost Regressor  
 
-Store-level clustering and anomaly detection
+All models are evaluated using **time-aware cross-validation** to avoid data leakage.
 
-The main models tested were:
+---
 
-Random Forest
+## ✅ Model Evaluation Strategy
 
-XGBoost
+To ensure realistic performance estimates:
 
-All models were evaluated using time-aware cross-validation so that predictions were always made on future data.
+- Random data splits were avoided  
+- `TimeSeriesSplit` was used for validation  
+- Ensemble performance was measured using **out-of-fold predictions**  
 
-How models were evaluated
+This approach provides a more reliable estimate of how the models would perform on
+unseen future data.
 
-A deliberate choice was made to avoid random train–test splits.
+---
 
-Instead:
+## 📈 Results Summary
 
-TimeSeriesSplit was used for validation
+| Approach | Key Insight |
+|--------|-------------|
+| SARIMA | Strong baseline, captures seasonality well but limited with complex patterns |
+| ML Models | Improved accuracy by learning non-linear relationships and external effects |
+| Ensemble | Most stable and reliable performance using out-of-fold evaluation |
 
-Model performance was compared on unseen future folds
+The ensemble approach delivered the most consistent and realistic results, making it
+the preferred option for deployment.
 
-The ensemble was evaluated using out-of-fold predictions
+---
 
-This gives a more realistic picture of how the models would behave once deployed.
+## 🔍 Additional Analysis
 
-Results at a high level
-Approach	What it showed
-SARIMA	Captures seasonality well, but struggles with more complex patterns
-ML models	Better accuracy by learning non-linear relationships
-Ensemble	Most stable and reliable performance overall
+### Store Segmentation
+Stores were grouped into clusters based on sales level and variability.  
+This highlights differences in store behavior and supports tier-specific strategies.
 
-The ensemble approach stood out as the most dependable option.
+### Anomaly Detection
+Unusual sales weeks were flagged to identify potential promotions, disruptions,
+or data quality issues, adding a monitoring layer beyond forecasting.
 
-Extra analysis
+---
 
-Store segmentation
-Stores were grouped based on their sales levels and variability. This helps highlight that not all stores behave the same and may benefit from different forecasting strategies.
+## 💡 Key Takeaways
 
-Anomaly detection
-Weeks with unusual sales behavior were flagged. These can point to promotions, disruptions, or events worth investigating further.
+- A simple, interpretable baseline is essential before applying complex models  
+- Feature engineering significantly improves ML performance  
+- Validation strategy matters as much as model choice  
+- Ensembles improve stability and reduce model-specific weaknesses  
 
-Key takeaways
+---
 
-A simple baseline is essential before moving to complex models
+## 🚀 Impact & Use Cases
 
-Feature engineering makes a big difference for ML models
+This forecasting framework can support:
 
-Validation strategy matters as much as model choice
+- Inventory and replenishment planning  
+- Promotion and holiday preparation  
+- Store-level performance monitoring  
+- Early detection of unusual sales behavior  
 
-Combining models often leads to more stable results
+---
 
-Where this can be used
+## 🛠 Tools & Techniques
 
-This type of forecasting setup can support:
+- Python, Pandas, NumPy  
+- SARIMA (statsmodels)  
+- Random Forest, XGBoost (scikit-learn)  
+- Time-series cross-validation  
+- Clustering and anomaly detection  
 
-Inventory and replenishment planning
+---
 
-Promotion and holiday preparation
+## 📌 Final Note
 
-Store performance monitoring
-
-Early detection of unusual sales patterns
-
-Tools used
-
-Python (Pandas, NumPy)
-
-SARIMA (statsmodels)
-
-Random Forest and XGBoost (scikit-learn)
-
-Time-series cross-validation
-
-Clustering and anomaly detection
-
-Final note
-
-This project was built with realism in mind. The emphasis was on making reasonable modeling choices, validating them properly, and being clear about what the results do — and don’t — say.
-
+This project was built with **realism over flashiness** in mind.
+The focus is on making reasonable modeling choices, validating them correctly,
+and clearly communicating what the results do — and do not — represent.
